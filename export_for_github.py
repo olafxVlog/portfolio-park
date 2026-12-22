@@ -131,6 +131,55 @@ def render_youtube_embeds(source: str) -> str:
     return YOUTUBE_BLOCK_RE.sub(replace, source)
 
 
+def drive_gallery_section(folder_id: str, title: str, kicker: str, folder_url: str) -> str:
+    """Show files from a public Drive folder so additions appear without a rebuild."""
+    safe_title = html.escape(title)
+    safe_kicker = html.escape(kicker)
+    safe_url = html.escape(folder_url, quote=True)
+    return (
+        '<section aria-label="' + safe_title + '" '
+        'style="max-width:1120px;margin:48px auto;padding:clamp(22px,5vw,44px);'
+        'border:1px solid #393440;border-radius:24px;background:#211e27;box-sizing:border-box">'
+        '<p style="margin:0 0 10px;color:#d68cf1;font-size:12px;font-weight:800;letter-spacing:2px">'
+        + safe_kicker + '</p>'
+        '<h2 style="margin:0 0 12px;color:#f7f3fa;font-size:clamp(27px,4vw,42px);line-height:1.12">'
+        + safe_title + '</h2>'
+        '<p style="margin:0 0 22px;color:#d2cbd8;line-height:1.6">Nowe materiały dodane do folderu pojawią się tutaj automatycznie. '
+        '<a href="' + safe_url + '" target="_blank" rel="noopener" '
+        'style="color:#e0a1f5;font-weight:700">Otwórz folder na Dysku ↗</a></p>'
+        '<iframe title="' + safe_title + ' z Dysku Google" '
+        'src="https://drive.google.com/embeddedfolderview?id=' + html.escape(folder_id, quote=True) + '#grid" '
+        'loading="lazy" referrerpolicy="no-referrer" '
+        'style="display:block;width:100%;height:620px;border:0;border-radius:14px;background:#fff" '
+        'allow="autoplay"></iframe></section>'
+    )
+
+
+def add_live_drive_gallery(source: str, page_name: str) -> str:
+    if page_name == "moje-realizacje":
+        section = drive_gallery_section(
+            "14kvajz30gP5D03yT_7oi8BMlxP50xVV6",
+            "Materiały dodane na Dysk",
+            "WIĘCEJ REALIZACJI",
+            "https://drive.google.com/drive/folders/14kvajz30gP5D03yT_7oi8BMlxP50xVV6?usp=share_link",
+        )
+        marker = "Masz pomysł na wspólny film?"
+    elif page_name == "zdjecia-z-planow":
+        section = drive_gallery_section(
+            "1uvgpEJwf-FtqyLX5u_eYu8sDsBzTYAtO",
+            "Najnowsze zdjęcia z planów",
+            "NOWE KADRY",
+            "https://drive.google.com/drive/folders/1uvgpEJwf-FtqyLX5u_eYu8sDsBzTYAtO?usp=share_link",
+        )
+        marker = "Potrzebujesz podobnego materiału?"
+    else:
+        return source
+
+    if marker in source and section not in source:
+        source = source.replace(marker, section + marker, 1)
+    return source
+
+
 def render_site_header(from_file: Path) -> str:
     links = []
     for label, page_id in MENU_ITEMS:
@@ -203,6 +252,9 @@ def main() -> None:
         html = rewrite_page_links(html, target)
         if target == DOCS / "moje-realizacje/index.html":
             html = render_youtube_embeds(html)
+            html = add_live_drive_gallery(html, "moje-realizacje")
+        elif target == DOCS / "zdjecia-z-planow/index.html":
+            html = add_live_drive_gallery(html, "zdjecia-z-planow")
         # Elementor prints its layout CSS through WordPress at runtime. These
         # files need to be linked explicitly in the static GitHub Pages export.
         elementor_page_id = next(
