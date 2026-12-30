@@ -410,7 +410,7 @@ document.addEventListener('DOMContentLoaded',function(){
     fetch('https://formsubmit.co/ajax/olafjatkowski@wp.pl',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(payload)})
       .then(function(response){return response.json().then(function(data){if(!response.ok||data.success===false)throw new Error('send failed');return data;});})
       .then(function(){status.textContent='Wiadomość została przyjęta. Dziękuję za kontakt!';form.reset();setTimeout(function(){window.location.href='https://olafxvlog.github.io/portfolio-park/dziekuje/';},900);})
-      .catch(function(){status.remove();if(button){button.disabled=false;button.value=original;}form.submit();});
+      .catch(function(){status.textContent='Nie udało się potwierdzić wysyłki. Spróbuj ponownie później lub ';var link=document.createElement('a');link.href='mailto:olafjatkowski@wp.pl';link.textContent='napisz bezpośrednio e-mailem';status.appendChild(link);if(button){button.disabled=false;button.value=original;}});
   });
 });
 </script></body>
