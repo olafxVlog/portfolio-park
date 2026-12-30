@@ -293,12 +293,12 @@ def main() -> None:
             html = html.replace("http://localhost:8080/", "../")
         if is_home:
             # GitHub Pages cannot run WordPress/PHP handlers. Submit this form
-            # through FormSubmit's hosted email endpoint instead.
+            # through Formspree's hosted email endpoint instead.
             def configure_contact_form(match: re.Match[str]) -> str:
                 attrs = re.sub(r'\s(?:action|method|onsubmit|novalidate)="[^"]*"', '', match.group(1))
                 return (
                     '<form' + attrs
-                    + ' action="https://formsubmit.co/olafjatkowski@wp.pl" method="POST">'
+                    + ' action="https://formspree.io/f/mwlbzlzk" method="POST">'
                 )
 
             html = re.sub(
@@ -342,7 +342,7 @@ document.addEventListener('DOMContentLoaded',function(){
     status.className='ov-form-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
     status.textContent='Wysyłam wiadomość…';form.appendChild(status);
     var payload=Object.fromEntries(new FormData(form).entries());
-    fetch('https://formsubmit.co/ajax/olafjatkowski@wp.pl',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(payload)})
+    fetch('https://formspree.io/f/mwlbzlzk',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(payload)})
       .then(function(response){return response.json().then(function(data){if(!response.ok||data.success===false)throw new Error('send failed');return data;});})
       .then(function(){status.textContent='Wiadomość została przyjęta. Dziękuję za kontakt!';form.reset();setTimeout(function(){window.location.href='https://olafxvlog.github.io/portfolio-park/dziekuje/';},900);})
       .catch(function(){status.textContent='Nie udało się potwierdzić wysyłki. Spróbuj ponownie później lub ';var link=document.createElement('a');link.href='mailto:olafjatkowski@wp.pl';link.textContent='napisz bezpośrednio e-mailem';status.appendChild(link);if(button){button.disabled=false;button.value=original;}});

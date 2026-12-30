@@ -302,7 +302,7 @@ html, body {
 							<div class="elementor-shortcode">
 <div class="wpcf7 no-js" id="wpcf7-f137-p73-o1" lang="pl-PL" dir="ltr" data-wpcf7-id="137">
 <div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
-<form class="wpcf7-form init" aria-label="Formularz kontaktowy" data-status="init" action="https://formsubmit.co/olafjatkowski@wp.pl" method="POST">
+<form class="wpcf7-form init" aria-label="Formularz kontaktowy" data-status="init" action="https://formspree.io/f/mwlbzlzk" method="POST">
 <fieldset class="hidden-fields-container"><input type="hidden" name="_subject" value="Nowa wiadomość z portfolio OlafxVlog" /><input type="hidden" name="_next" value="https://olafxvlog.github.io/portfolio-park/dziekuje/" /><input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" /></fieldset>
 <p><label> Twoje imię i nazwisko<br />
 <span class="wpcf7-form-control-wrap" data-name="name"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" autocomplete="name" aria-required="true" aria-invalid="false" value="" type="text" name="name" required /></span> </label>
@@ -407,7 +407,7 @@ document.addEventListener('DOMContentLoaded',function(){
     status.className='ov-form-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
     status.textContent='Wysyłam wiadomość…';form.appendChild(status);
     var payload=Object.fromEntries(new FormData(form).entries());
-    fetch('https://formsubmit.co/ajax/olafjatkowski@wp.pl',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(payload)})
+    fetch('https://formspree.io/f/mwlbzlzk',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(payload)})
       .then(function(response){return response.json().then(function(data){if(!response.ok||data.success===false)throw new Error('send failed');return data;});})
       .then(function(){status.textContent='Wiadomość została przyjęta. Dziękuję za kontakt!';form.reset();setTimeout(function(){window.location.href='https://olafxvlog.github.io/portfolio-park/dziekuje/';},900);})
       .catch(function(){status.textContent='Nie udało się potwierdzić wysyłki. Spróbuj ponownie później lub ';var link=document.createElement('a');link.href='mailto:olafjatkowski@wp.pl';link.textContent='napisz bezpośrednio e-mailem';status.appendChild(link);if(button){button.disabled=false;button.value=original;}});
